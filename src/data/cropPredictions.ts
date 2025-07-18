@@ -5,6 +5,11 @@ export interface CropPrediction {
   action: string;
   emoji: string;
   sellTime?: string;
+  marketPrice?: string; // Added field
+  profitPotential?: string; // Added field
+  weatherFactors?: string; // Added field
+  demandForecast?: string; // Added field
+  yieldPerHectare?: string; // Added field
 }
 
 export interface TrendingCrop {
@@ -42,7 +47,12 @@ export const weeklyPredictions: CropPrediction[] = [
     reason: "Perfect planting conditions this week",
     action: "Plant immediately",
     emoji: "🌽",
-    sellTime: "December (harvest season)"
+    sellTime: "December (harvest season)",
+    marketPrice: "3,800 UGX/kg",
+    profitPotential: "1,200,000 UGX/ha",
+    weatherFactors: "Good rainfall, optimal temperature",
+    demandForecast: "High demand expected in December",
+    yieldPerHectare: "2.8 tons/ha"
   },
   {
     crop: "Beans",
@@ -50,7 +60,12 @@ export const weeklyPredictions: CropPrediction[] = [
     reason: "Optimal soil temperature reached",
     action: "Plant this week",
     emoji: "🫘",
-    sellTime: "November (high demand)"
+    sellTime: "November (high demand)",
+    marketPrice: "4,500 UGX/kg",
+    profitPotential: "950,000 UGX/ha",
+    weatherFactors: "Warm soil, moderate rainfall",
+    demandForecast: "Peak demand in November",
+    yieldPerHectare: "1.5 tons/ha"
   },
   {
     crop: "Coffee",
@@ -58,7 +73,12 @@ export const weeklyPredictions: CropPrediction[] = [
     reason: "Weekly rainfall forecast ideal",
     action: "Start planting",
     emoji: "☕",
-    sellTime: "March-April (export season)"
+    sellTime: "March-April (export season)",
+    marketPrice: "8,500 UGX/kg",
+    profitPotential: "2,500,000 UGX/ha",
+    weatherFactors: "Consistent rainfall, mild temperatures",
+    demandForecast: "Export demand high in March-April",
+    yieldPerHectare: "1.2 tons/ha"
   }
 ];
 
@@ -69,7 +89,12 @@ export const monthlyPredictions: CropPrediction[] = [
     reason: "Month-long favorable conditions expected",
     action: "Plan extensive planting",
     emoji: "🥔",
-    sellTime: "Year-round (stable market)"
+    sellTime: "Year-round (stable market)",
+    marketPrice: "1,200 UGX/kg",
+    profitPotential: "800,000 UGX/ha",
+    weatherFactors: "Drought resistant, stable moisture",
+    demandForecast: "Stable demand throughout the year",
+    yieldPerHectare: "3.0 tons/ha"
   },
   {
     crop: "Sweet Potato",
@@ -77,7 +102,12 @@ export const monthlyPredictions: CropPrediction[] = [
     reason: "Monthly weather patterns favorable",
     action: "Plant throughout month",
     emoji: "🍠",
-    sellTime: "October (peak prices)"
+    sellTime: "October (peak prices)",
+    marketPrice: "1,800 UGX/kg",
+    profitPotential: "900,000 UGX/ha",
+    weatherFactors: "Warm weather, good soil moisture",
+    demandForecast: "High demand in October",
+    yieldPerHectare: "2.2 tons/ha"
   },
   {
     crop: "Groundnuts",
@@ -85,7 +115,12 @@ export const monthlyPredictions: CropPrediction[] = [
     reason: "Consistent monthly rainfall predicted",
     action: "Good month for planting",
     emoji: "🥜",
-    sellTime: "January (post-harvest premium)"
+    sellTime: "January (post-harvest premium)",
+    marketPrice: "3,200 UGX/kg",
+    profitPotential: "1,100,000 UGX/ha",
+    weatherFactors: "Well-drained soil, moderate rain",
+    demandForecast: "Best prices in January",
+    yieldPerHectare: "1.8 tons/ha"
   },
   {
     crop: "Bananas",
@@ -93,7 +128,12 @@ export const monthlyPredictions: CropPrediction[] = [
     reason: "Stable monthly conditions",
     action: "Consider planting",
     emoji: "🍌",
-    sellTime: "September (festival season)"
+    sellTime: "September (festival season)",
+    marketPrice: "2,000 UGX/kg",
+    profitPotential: "700,000 UGX/ha",
+    weatherFactors: "Consistent rainfall, humid climate",
+    demandForecast: "Festival season demand in September",
+    yieldPerHectare: "2.5 tons/ha"
   }
 ];
 

@@ -1,6 +1,8 @@
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { MessageSquare, Wifi, WifiOff, Send } from "lucide-react";
+import { useTranslation } from "react-i18next";
+import { useState } from "react";
 
 interface CropPrediction {
   crop: string;
@@ -12,23 +14,68 @@ interface CropPrediction {
 interface SMSPreviewProps {
   predictions: CropPrediction[];
   isOnline?: boolean;
+  defaultLanguage?: string;
 }
 
-const SMSPreview = ({ predictions, isOnline = true }: SMSPreviewProps) => {
+const LANGUAGES = [
+  { code: "en", label: "English" },
+  { code: "lg", label: "Luganda" },
+  { code: "sw", label: "Swahili" },
+];
+
+const SMSPreview = ({ predictions, isOnline = true, defaultLanguage = "en" }: SMSPreviewProps) => {
+  const [smsLanguage, setSmsLanguage] = useState(defaultLanguage);
+  const { t, i18n } = useTranslation();
+
+  // Temporarily switch language for SMS preview
+  const getSmsT = (key: string, options?: any) => i18n.getFixedT(smsLanguage)(key, options);
+
   const generateSMSMessage = () => {
-    const topPredictions = predictions.slice(0, 3);
-    let message = "Today's recommendations: ";
-    
-    topPredictions.forEach((pred, index) => {
-      message += `${index + 1}) ${pred.crop} (${pred.confidence}% confident) - ${pred.action}`;
-      if (pred.sellTime) {
-        message += `, Best to sell: ${pred.sellTime}`;
-      }
-      if (index < topPredictions.length - 1) message += ". ";
+    // Group crops by action
+    const groups = {
+      now: [],
+      week: [],
+      month: [],
+      other: []
+    };
+    predictions.slice(0, 6).forEach(pred => {
+      let actionKey = '';
+      if (pred.action.toLowerCase().includes('immediately')) actionKey = 'now';
+      else if (pred.action.toLowerCase().includes('this week')) actionKey = 'week';
+      else if (pred.action.toLowerCase().includes('month')) actionKey = 'month';
+      else actionKey = 'other';
+      groups[actionKey].push(pred);
     });
-    
-    message += ". Weather looks favorable! - AgriPredict Uganda";
-    return message;
+    let lines = [getSmsT('smsIntro')];
+    const addGroup = (group, labelKey) => {
+      if (groups[group].length === 0) return;
+      lines.push(getSmsT(labelKey));
+      groups[group].forEach(pred => {
+        let sellTime = pred.sellTime;
+        if (sellTime && (smsLanguage === 'lg' || smsLanguage === 'sw')) {
+          const months = i18n.getFixedT(smsLanguage)('months', { returnObjects: true });
+          if (typeof months === 'object' && months) {
+            Object.entries(months).forEach(([en, local]) => {
+              if (sellTime.includes(en)) sellTime = sellTime.replace(en, local as string);
+            });
+          }
+          const harvestSeason = getSmsT('harvestSeason');
+          if (sellTime.includes('harvest season')) sellTime = sellTime.replace('harvest season', String(harvestSeason));
+          const highDemand = getSmsT('highDemand');
+          if (sellTime.includes('high demand')) sellTime = sellTime.replace('high demand', String(highDemand));
+        }
+        let cropName = getSmsT(`crops.${pred.crop}`);
+        cropName = String(cropName);
+        if (!cropName || cropName === `crops.${pred.crop}`) cropName = pred.crop;
+        let sell = sellTime ? getSmsT('smsSellTime', { sellTime: String(sellTime).trim() }) : "";
+        lines.push(`- ${cropName}${sell ? ' | ' + sell : ''}`);
+      });
+    };
+    addGroup('now', 'smsGrowNow');
+    addGroup('week', 'smsGrowThisWeek');
+    addGroup('month', 'smsGrowThisMonth');
+    lines.push(getSmsT('smsFooter'));
+    return lines.join("\n");
   };
 
   const smsMessage = generateSMSMessage();
@@ -37,6 +84,19 @@ const SMSPreview = ({ predictions, isOnline = true }: SMSPreviewProps) => {
 
   return (
     <div className="space-y-4">
+      {/* SMS language selector */}
+      <div className="flex items-center gap-2 mb-2">
+        <span className="text-xs text-muted-foreground">SMS Language:</span>
+        <select
+          value={smsLanguage}
+          onChange={e => setSmsLanguage(e.target.value)}
+          className="p-1 rounded border border-border bg-card text-foreground text-xs"
+        >
+          {LANGUAGES.map(lang => (
+            <option key={lang.code} value={lang.code}>{lang.label}</option>
+          ))}
+        </select>
+      </div>
       <Card className="p-4 bg-gradient-card shadow-card">
         <div className="flex items-center justify-between mb-3">
           <div className="flex items-center gap-2">
@@ -60,9 +120,9 @@ const SMSPreview = ({ predictions, isOnline = true }: SMSPreviewProps) => {
         
         <div className="bg-muted/50 rounded-lg p-3 mb-3">
           <div className="text-sm text-muted-foreground mb-2">Message Preview:</div>
-          <div className="text-sm text-foreground leading-relaxed font-mono">
+          <pre className="text-sm text-foreground leading-relaxed font-mono whitespace-pre-wrap">
             {smsMessage}
-          </div>
+          </pre>
         </div>
         
         <div className="flex items-center justify-between text-xs text-muted-foreground">
@@ -74,23 +134,21 @@ const SMSPreview = ({ predictions, isOnline = true }: SMSPreviewProps) => {
         </div>
       </Card>
 
-      <Card className="p-4 bg-gradient-card shadow-card">
-        <h4 className="font-semibold text-foreground mb-2">SMS Status</h4>
-        <div className="space-y-2 text-sm">
-          <div className="flex justify-between">
-            <span className="text-muted-foreground">Last sent:</span>
-            <span className="text-foreground">Today, 6:00 AM</span>
-          </div>
-          <div className="flex justify-between">
-            <span className="text-muted-foreground">Next scheduled:</span>
-            <span className="text-foreground">Tomorrow, 6:00 AM</span>
-          </div>
-          <div className="flex justify-between">
-            <span className="text-muted-foreground">Delivery status:</span>
-            <Badge variant="outline" className="text-success">Delivered</Badge>
-          </div>
+      <h4 className="font-semibold text-foreground mb-2">SMS Status</h4>
+      <div className="space-y-2 text-sm">
+        <div className="flex justify-between">
+          <span className="text-muted-foreground">Last sent:</span>
+          <span className="text-foreground">Today, 6:00 AM</span>
         </div>
-      </Card>
+        <div className="flex justify-between">
+          <span className="text-muted-foreground">Next scheduled:</span>
+          <span className="text-foreground">Tomorrow, 6:00 AM</span>
+        </div>
+        <div className="flex justify-between">
+          <span className="text-muted-foreground">Delivery status:</span>
+          <Badge variant="outline" className="text-success">Delivered</Badge>
+        </div>
+      </div>
     </div>
   );
 };
