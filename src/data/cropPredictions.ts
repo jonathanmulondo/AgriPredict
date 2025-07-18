@@ -16,6 +16,17 @@ export interface TrendingCrop {
   reason: string;
 }
 
+export interface DemandPrediction {
+  crop: string;
+  emoji: string;
+  demandPeriod: string;
+  plantNowFor: string;
+  expectedPrice: string;
+  demandIncrease: string;
+  reason: string;
+  actionAdvice: string;
+}
+
 export interface CropGestationPeriod {
   crop: string;
   emoji: string;
@@ -118,6 +129,59 @@ export const trendingCrops: TrendingCrop[] = [
     trend: "down",
     marketDemand: "Low",
     reason: "Oversupply in market"
+  }
+];
+
+export const demandPredictions: DemandPrediction[] = [
+  {
+    crop: "Irish Potatoes",
+    emoji: "🥔",
+    demandPeriod: "December - February",
+    plantNowFor: "Holiday season demand",
+    expectedPrice: "4,200 UGX/kg",
+    demandIncrease: "+45%",
+    reason: "Christmas & New Year celebrations drive consumption",
+    actionAdvice: "Plant now for December harvest"
+  },
+  {
+    crop: "Onions",
+    emoji: "🧅",
+    demandPeriod: "January - March",
+    plantNowFor: "Export & local demand surge",
+    expectedPrice: "3,800 UGX/kg",
+    demandIncrease: "+35%",
+    reason: "Export contracts + wedding season cooking",
+    actionAdvice: "Plant immediately for peak prices"
+  },
+  {
+    crop: "Tomatoes",
+    emoji: "🍅",
+    demandPeriod: "November - January",
+    plantNowFor: "Processing industry demand",
+    expectedPrice: "4,500 UGX/kg",
+    demandIncrease: "+50%",
+    reason: "Sauce factories increase production for holidays",
+    actionAdvice: "Start planting for November harvest"
+  },
+  {
+    crop: "Cabbage",
+    emoji: "🥬",
+    demandPeriod: "October - December",
+    plantNowFor: "Fresh market demand",
+    expectedPrice: "2,800 UGX/kg",
+    demandIncrease: "+30%",
+    reason: "School feeding programs & hotel industry recovery",
+    actionAdvice: "Plant within 2 weeks"
+  },
+  {
+    crop: "Carrots",
+    emoji: "🥕",
+    demandPeriod: "February - April",
+    plantNowFor: "Export opportunities",
+    expectedPrice: "3,200 UGX/kg",
+    demandIncrease: "+40%",
+    reason: "New export deals with Kenya & South Sudan",
+    actionAdvice: "Plant now for February harvest"
   }
 ];
 

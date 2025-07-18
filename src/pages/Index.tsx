@@ -7,7 +7,8 @@ import SettingsPanel from "@/components/SettingsPanel";
 import NavigationTabs from "@/components/NavigationTabs";
 import TrendingCropsCard from "@/components/TrendingCropsCard";
 import CropGestationCard from "@/components/CropGestationCard";
-import { weeklyPredictions, monthlyPredictions, trendingCrops, cropGestationPeriods } from "@/data/cropPredictions";
+import DemandPredictionsCard from "@/components/DemandPredictionsCard";
+import { weeklyPredictions, monthlyPredictions, trendingCrops, cropGestationPeriods, demandPredictions } from "@/data/cropPredictions";
 
 const Index = () => {
   const [activeTab, setActiveTab] = useState("crops");
@@ -57,6 +58,9 @@ const Index = () => {
                   ))}
                 </div>
               </div>
+
+              {/* Future Demand Predictions */}
+              <DemandPredictionsCard demandPredictions={demandPredictions} />
 
               {/* Trending Market Crops */}
               <TrendingCropsCard trendingCrops={trendingCrops} />
