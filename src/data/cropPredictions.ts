@@ -7,61 +7,175 @@ export interface CropPrediction {
   sellTime?: string;
 }
 
-export const cropPredictions: CropPrediction[] = [
+export interface TrendingCrop {
+  crop: string;
+  emoji: string;
+  currentPrice: string;
+  trend: "up" | "down" | "stable";
+  marketDemand: string;
+  reason: string;
+}
+
+export interface CropGestationPeriod {
+  crop: string;
+  emoji: string;
+  period: string;
+  seasons: string;
+  details: string;
+}
+
+export const weeklyPredictions: CropPrediction[] = [
   {
     crop: "Maize",
     confidence: 92,
-    reason: "Ideal rainfall expected this month",
-    action: "Plant now",
+    reason: "Perfect planting conditions this week",
+    action: "Plant immediately",
     emoji: "🌽",
     sellTime: "December (harvest season)"
   },
   {
     crop: "Beans",
-    confidence: 87,
-    reason: "Perfect temperature range forecast",
-    action: "Plant in 1 week",
+    confidence: 89,
+    reason: "Optimal soil temperature reached",
+    action: "Plant this week",
     emoji: "🫘",
     sellTime: "November (high demand)"
   },
   {
     crop: "Coffee",
     confidence: 84,
-    reason: "Favorable altitude and climate conditions",
-    action: "Plant now",
+    reason: "Weekly rainfall forecast ideal",
+    action: "Start planting",
     emoji: "☕",
     sellTime: "March-April (export season)"
-  },
+  }
+];
+
+export const monthlyPredictions: CropPrediction[] = [
   {
     crop: "Cassava",
-    confidence: 78,
-    reason: "Drought-resistant and soil conditions good",
-    action: "Consider planting",
+    confidence: 88,
+    reason: "Month-long favorable conditions expected",
+    action: "Plan extensive planting",
     emoji: "🥔",
     sellTime: "Year-round (stable market)"
   },
   {
     crop: "Sweet Potato",
-    confidence: 75,
-    reason: "Good soil moisture and nutrients",
-    action: "Plant in 2 weeks",
+    confidence: 85,
+    reason: "Monthly weather patterns favorable",
+    action: "Plant throughout month",
     emoji: "🍠",
     sellTime: "October (peak prices)"
   },
   {
     crop: "Groundnuts",
-    confidence: 71,
-    reason: "Adequate rainfall for growth cycle",
-    action: "Wait 3 weeks",
+    confidence: 78,
+    reason: "Consistent monthly rainfall predicted",
+    action: "Good month for planting",
     emoji: "🥜",
     sellTime: "January (post-harvest premium)"
   },
   {
     crop: "Bananas",
-    confidence: 68,
-    reason: "Consistent moisture levels predicted",
+    confidence: 75,
+    reason: "Stable monthly conditions",
     action: "Consider planting",
     emoji: "🍌",
     sellTime: "September (festival season)"
+  }
+];
+
+export const trendingCrops: TrendingCrop[] = [
+  {
+    crop: "Tomatoes",
+    emoji: "🍅",
+    currentPrice: "3,500 UGX/kg",
+    trend: "up",
+    marketDemand: "High",
+    reason: "Restaurant demand increased"
+  },
+  {
+    crop: "Onions",
+    emoji: "🧅",
+    currentPrice: "2,800 UGX/kg",
+    trend: "up",
+    marketDemand: "Very High",
+    reason: "Export opportunities opened"
+  },
+  {
+    crop: "Carrots",
+    emoji: "🥕",
+    currentPrice: "2,200 UGX/kg",
+    trend: "stable",
+    marketDemand: "Moderate",
+    reason: "Steady local consumption"
+  },
+  {
+    crop: "Cabbage",
+    emoji: "🥬",
+    currentPrice: "1,800 UGX/kg",
+    trend: "down",
+    marketDemand: "Low",
+    reason: "Oversupply in market"
+  }
+];
+
+export const cropGestationPeriods: CropGestationPeriod[] = [
+  {
+    crop: "Maize",
+    emoji: "🌽",
+    period: "3-4 months",
+    seasons: "2 seasons per year",
+    details: "Plant-to-harvest: 90-120 days"
+  },
+  {
+    crop: "Beans",
+    emoji: "🫘",
+    period: "2-3 months",
+    seasons: "2-3 seasons per year",
+    details: "Fast growing, 60-90 days"
+  },
+  {
+    crop: "Coffee",
+    emoji: "☕",
+    period: "3-4 years",
+    seasons: "Once established, yearly harvest",
+    details: "Initial investment, long-term returns"
+  },
+  {
+    crop: "Cassava",
+    emoji: "🥔",
+    period: "8-12 months",
+    seasons: "1 season per year",
+    details: "Drought resistant, can extend to 18 months"
+  },
+  {
+    crop: "Sweet Potato",
+    emoji: "🍠",
+    period: "3-4 months",
+    seasons: "2 seasons per year",
+    details: "Vines can be replanted continuously"
+  },
+  {
+    crop: "Groundnuts",
+    emoji: "🥜",
+    period: "3-5 months",
+    seasons: "1-2 seasons per year",
+    details: "Depends on variety: 90-150 days"
+  },
+  {
+    crop: "Bananas",
+    emoji: "🍌",
+    period: "9-12 months",
+    seasons: "Continuous production",
+    details: "First harvest 9-12 months, then ongoing"
+  },
+  {
+    crop: "Tomatoes",
+    emoji: "🍅",
+    period: "3-4 months",
+    seasons: "2-3 seasons per year",
+    details: "90-120 days, can succession plant"
   }
 ];
