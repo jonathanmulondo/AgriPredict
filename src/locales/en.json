@@ -35,11 +35,24 @@
     "Cassava": "Cassava",
     "Sweet Potato": "Sweet Potato",
     "Groundnuts": "Groundnuts",
-    "Bananas": "Bananas"
+    "Bananas": "Bananas",
+    "Tomatoes": "Tomatoes",
+    "Onions": "Onions",
+    "Carrots": "Carrots",
+    "Cabbage": "Cabbage"
   },
+  "marketTrendingCrops": "Market Trending Crops",
+  "currentMarketPricesAndTrends": "Current market prices and trends",
+  "cropGrowingGuide": "Crop Growing Guide",
+  "growingPeriodsAndHarvestTiming": "Growing periods and harvest timing",
+  "High": "High",
+  "Very High": "Very High",
+  "Moderate": "Moderate",
+  "Low": "Low",
   "smsIntro": "Hello dear user; please find the latest updates on what crops to grow or start planning to grow.",
   "smsGrowNow": "Grow now:",
   "smsGrowThisWeek": "Grow this week:",
   "smsGrowThisMonth": "Grow this month:",
-  "smsSellTime": "Sell: {{sellTime}}."
+  "smsSellTime": "Sell: {{sellTime}}.",
+  "welcomeUser": "Welcome {{name}}!"
 } 

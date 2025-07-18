@@ -15,8 +15,8 @@ const SECTIONS = [
   { key: "week", label: "thisWeeksCrops", icon: "🌱" },
   { key: "month", label: "thisMonthsCrops", icon: "📅" },
   { key: "demand", label: "futureDemand", icon: "🔮" },
-  { key: "trending", label: "Trending Crops", icon: "📈" },
-  { key: "gestation", label: "Gestation Periods", icon: "⏳" },
+  { key: "trending", label: "trendingCrops", icon: "📈" },
+  { key: "gestation", label: "gestationPeriods", icon: "⏳" },
   { key: "sms", label: "smsAdvice", icon: "📲" },
 ];
 
@@ -144,6 +144,12 @@ const Index = () => {
                       <div className="p-4 pb-2">
                         <DateHeader />
                       </div>
+                      {/* Welcome message */}
+                      <div className="px-4 mb-3">
+                        <div className="w-full py-4 text-2xl font-extrabold text-center rounded-xl bg-gradient-to-r from-primary/20 to-primary/40 text-primary shadow-md tracking-wide" style={{letterSpacing: 1, textShadow: '0 2px 8px #b6e2c6'}}>
+                          {t('welcomeUser', { name: 'Robert' })}
+                        </div>
+                      </div>
                       {/* Region and language selector */}
                       <div className="px-4 mb-4 flex gap-2 items-end">
                         <div className="flex-1">
@@ -173,28 +179,19 @@ const Index = () => {
                           </select>
                         </div>
                       </div>
-                      {/* Download advice button */}
-                      <div className="px-4 mb-4">
-                        <button
-                          onClick={handleDownloadAdvice}
-                          className="w-full py-3 bg-primary text-white rounded-lg text-lg font-bold shadow hover:bg-primary/90 transition-all"
-                        >
-                          ⬇️ {t('downloadAdvice')}
-                        </button>
-                      </div>
                       {/* Icon grid or section content */}
                       <div className="px-4 pb-20">
                         {!selectedSection && (
-                          <div className="grid grid-cols-2 gap-6 mt-8">
+                          <div className="grid grid-cols-2 gap-5 mt-6">
                             {SECTIONS.map((section) => (
                               <button
                                 key={section.key}
-                                className="flex flex-col items-center justify-center p-6 bg-card rounded-xl shadow-md text-2xl font-bold text-foreground hover:bg-primary/10 focus:outline-none focus:ring-2 focus:ring-primary transition-all min-h-[120px]"
+                                className="flex flex-col items-center justify-center p-4 bg-card rounded-xl shadow-md text-base font-bold text-foreground hover:bg-primary/10 focus:outline-none focus:ring-2 focus:ring-primary transition-all min-h-[85px]"
                                 onClick={() => setSelectedSection(section.key)}
                                 aria-label={t(section.label)}
                               >
-                                <span className="text-4xl mb-2">{section.icon}</span>
-                                <span className="text-base text-center font-semibold">{t(section.label)}</span>
+                                <span className="text-2xl mb-1">{section.icon}</span>
+                                <span className="text-xs text-center font-semibold">{t(section.label)}</span>
                               </button>
                             ))}
                           </div>

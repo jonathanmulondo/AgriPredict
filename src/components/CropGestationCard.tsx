@@ -26,7 +26,6 @@ const CropGestationCard = ({ gestationPeriods }: CropGestationCardProps) => {
               <span className="text-2xl mt-1">{crop.emoji}</span>
               <div className="flex-1 space-y-2">
                 <h4 className="font-semibold text-foreground">{crop.crop}</h4>
-                
                 <div className="flex items-center gap-4 text-sm">
                   <div className="flex items-center gap-2">
                     <Clock className="w-4 h-4 text-primary" />
@@ -37,7 +36,6 @@ const CropGestationCard = ({ gestationPeriods }: CropGestationCardProps) => {
                     <span className="text-muted-foreground">{crop.seasons}</span>
                   </div>
                 </div>
-                
                 <p className="text-xs text-muted-foreground bg-muted/50 p-2 rounded">
                   {crop.details}
                 </p>

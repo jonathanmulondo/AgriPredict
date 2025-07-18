@@ -48,13 +48,26 @@
     "Cassava": "Muwogo",
     "Sweet Potato": "Lumonde",
     "Groundnuts": "Ebinyebwa",
-    "Bananas": "Amatooke"
+    "Bananas": "Amatooke",
+    "Tomatoes": "Enyanya",
+    "Onions": "Obutungulu",
+    "Carrots": "Karooti",
+    "Cabbage": "Kabichi"
   },
+  "marketTrendingCrops": "Emmere ezisinga okufuna mu katale",
+  "currentMarketPricesAndTrends": "Emiwendo gy'akatale n'okukula kw'emmere",
+  "cropGrowingGuide": "Obulabirizi bw'okulima emmere",
+  "growingPeriodsAndHarvestTiming": "Obudde bw'okukula n'okukungula",
+  "High": "Kungiko",
+  "Very High": "Kungiko nnyo",
+  "Moderate": "Wansi",
+  "Low": "Kitono",
   "harvestSeason": "ekiseera ky'okukungula",
   "highDemand": "okwetaaga kungi",
   "smsIntro": "Gyebale ko omukozesa; ono wano obubaka obupya ku mmere z'osaanidde okusiga oba okutandikawo okuteekateeka okusiga.",
   "smsGrowNow": "Siga kaakano:",
   "smsGrowThisWeek": "Siga mu wiiki eno:",
   "smsGrowThisMonth": "Siga mu mwezi guno:",
-  "smsSellTime": "Tunda: {{sellTime}}."
+  "smsSellTime": "Tunda: {{sellTime}}.",
+  "welcomeUser": "Tukusanyukidde, {{name}}!"
 } 

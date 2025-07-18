@@ -48,7 +48,11 @@
     "Cassava": "Muhogo",
     "Sweet Potato": "Viazi vitamu",
     "Groundnuts": "Karanga",
-    "Bananas": "Ndizi"
+    "Bananas": "Ndizi",
+    "Tomatoes": "Nyanya",
+    "Onions": "Kitunguu",
+    "Carrots": "Karoti",
+    "Cabbage": "Kabeji"
   },
   "harvestSeason": "msimu wa mavuno",
   "highDemand": "mahitaji makubwa",
@@ -56,5 +60,14 @@
   "smsGrowNow": "Panda sasa:",
   "smsGrowThisWeek": "Panda wiki hii:",
   "smsGrowThisMonth": "Panda mwezi huu:",
-  "smsSellTime": "Uza: {{sellTime}}."
+  "smsSellTime": "Uza: {{sellTime}}.",
+  "marketTrendingCrops": "Mazao Yanayopendwa Sokoni",
+  "currentMarketPricesAndTrends": "Bei na mwenendo wa soko wa sasa",
+  "cropGrowingGuide": "Mwongozo wa Ukuaji wa Mazao",
+  "growingPeriodsAndHarvestTiming": "Muda wa ukuaji na mavuno",
+  "High": "Juu",
+  "Very High": "Juu sana",
+  "Moderate": "Wastani",
+  "Low": "Chini",
+  "welcomeUser": "Karibu {{name}}!"
 } 
